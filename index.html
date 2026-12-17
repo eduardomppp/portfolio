@@ -16,27 +16,38 @@
 </head>
 <body>
 <div class="box">
-  <video id="player" controls playsinline src="https://eduardomppp.github.io/portfolio/video.mp4"></video>
+  <video id="player" controls playsinline src="https://eduardomppp.github.io/portfolio/video1.mp4"></video>
   <div class="lista" id="lista"></div>
   <div id="aviso"></div>
 </div>
 
 <script>
-  const base = 'https://eduardomppp.github.io/portfolio/';
-  const nomes = ['video.mp4'];
-  for (let i = 1; i <= 10; i++) nomes.push('video' + i + '.mp4');
+  /* CAMINHOS DOS VÍDEOS — edite aqui */
+  const VIDEOS = [
+    'https://eduardomppp.github.io/portfolio/video0.mp4',
+    'https://eduardomppp.github.io/portfolio/video1.mp4',
+    'https://eduardomppp.github.io/portfolio/video2.mp4',
+    'https://eduardomppp.github.io/portfolio/video3.mp4',
+    'https://eduardomppp.github.io/portfolio/video4.mp4',
+    'https://eduardomppp.github.io/portfolio/video5.mp4',
+    'https://eduardomppp.github.io/portfolio/video6.mp4',
+    'https://eduardomppp.github.io/portfolio/video7.mp4',
+    'https://eduardomppp.github.io/portfolio/video8.mp4',
+    'https://eduardomppp.github.io/portfolio/video9.mp4',
+    'https://eduardomppp.github.io/portfolio/video10.mp4'
+  ];
 
   const player = document.getElementById('player');
   const lista  = document.getElementById('lista');
   const aviso  = document.getElementById('aviso');
 
-  nomes.forEach((nome, i) => {
+  VIDEOS.forEach((url, i) => {
     const b = document.createElement('button');
     b.textContent = 'Vídeo ' + (i + 1);
     if (i === 0) b.className = 'ativo';
     b.onclick = () => {
       aviso.textContent = '';
-      player.src = base + nome;
+      player.src = url;
       player.play();
       lista.querySelectorAll('button').forEach(x => x.className = '');
       b.className = 'ativo';
