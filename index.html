@@ -16,6 +16,8 @@
     --muted:#6b7280;
     --accent:#1d4ed8;
     --accent-soft:#e8efff;
+    --danger:#b91c1c;
+    --danger-soft:#fee2e2;
     --radius:12px;
   }
   *{box-sizing:border-box}
@@ -36,12 +38,7 @@
     border-bottom:1px solid var(--border);
   }
   header.top .container{
-    display:flex;align-items:center;gap:14px;
     padding-top:16px;padding-bottom:16px;
-  }
-  .logo{
-    width:44px;height:44px;border-radius:10px;object-fit:cover;
-    border:1px solid var(--border);background:#eee;
   }
   .brand h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
   .brand p{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
@@ -73,6 +70,18 @@
     padding:4px 10px;border-radius:999px;
   }
   .featured-meta h2{margin:0;font-size:1.05rem;font-weight:600}
+
+  .error{
+    display:none;
+    margin-top:12px;
+    padding:10px 14px;
+    border-radius:10px;
+    background:var(--danger-soft);
+    color:var(--danger);
+    font-size:.88rem;
+  }
+  .error.show{display:block}
+  .error a{color:inherit;font-weight:600}
 
   /* ---------- GALERIA ---------- */
   .gallery-head{
@@ -163,7 +172,6 @@
 
   <header class="top">
     <div class="container">
-      <img class="logo" src="7.jpeg" alt="BrasilCard">
       <div class="brand">
         <h1>BrasilCard</h1>
         <p>Galeria de vídeos</p>
@@ -174,15 +182,13 @@
   <main class="container">
     <section class="featured">
       <div class="video-wrapper">
-        <video id="player" controls playsinline preload="metadata">
-          <source src="https://eduardomppp.github.io/portfolio/video.mp4" type="video/mp4">
-          Seu navegador não suporta vídeo em HTML5.
-        </video>
+        <video id="player" controls playsinline preload="metadata"></video>
       </div>
       <div class="featured-meta">
         <span class="badge">Em reprodução</span>
         <h2 id="videoTitle">Vídeo 1</h2>
       </div>
+      <div class="error" id="errorBox" role="alert"></div>
     </section>
 
     <section class="gallery">
@@ -211,18 +217,48 @@
     'https://eduardomppp.github.io/portfolio/video9.mp4',
     'https://eduardomppp.github.io/portfolio/video10.mp4'
   ];
-  const TOTAL = 10;
+  const TOTAL = VIDEOS.length;
 
-  const grid    = document.getElementById('grid');
-  const player  = document.getElementById('player');
-  const titleEl = document.getElementById('videoTitle');
+  const grid     = document.getElementById('grid');
+  const player   = document.getElementById('player');
+  const titleEl  = document.getElementById('videoTitle');
+  const errorBox = document.getElementById('errorBox');
 
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('countBadge').textContent =
-    `${Math.min(VIDEOS.length, TOTAL)} de ${TOTAL} disponíveis`;
+  document.getElementById('countBadge').textContent = `${VIDEOS.length} vídeos`;
 
-  const playIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+  const playIcon  = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
   const emptyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 4l16 16"/></svg>`;
+
+  /* ---------- PLAYER ---------- */
+  function hideError(){
+    errorBox.classList.remove('show');
+    errorBox.textContent = '';
+  }
+
+  function showError(src){
+    errorBox.innerHTML =
+      `Não foi possível reproduzir este vídeo. ` +
+      `<a href="${src}" target="_blank" rel="noopener">Abrir o arquivo diretamente</a> ` +
+      `para ver se ele existe e está em formato MP4 (H.264 + AAC).`;
+    errorBox.classList.add('show');
+  }
+
+  function loadVideo(src, autoplay){
+    hideError();
+    player.pause();
+    player.removeAttribute('src');
+    player.src = src;
+    player.load();
+    if (autoplay){
+      const p = player.play();
+      if (p && p.catch) p.catch(() => { /* navegador bloqueou autoplay: usuário usa o controle */ });
+    }
+  }
+
+  player.addEventListener('error', () => {
+    if (player.currentSrc || player.src) showError(player.currentSrc || player.src);
+  });
 
   /* ---------- CARDS ---------- */
   for (let i = 0; i < TOTAL; i++){
@@ -262,9 +298,7 @@
 
   /* ---------- TROCA O VÍDEO PRINCIPAL ---------- */
   function selectVideo(src, title, item){
-    player.src = src;
-    player.load();
-    player.play().catch(() => {});
+    loadVideo(src, true);
     titleEl.textContent = title;
 
     document.querySelectorAll('.item').forEach(c => c.classList.remove('active'));
@@ -272,6 +306,9 @@
 
     document.querySelector('.featured').scrollIntoView({ behavior:'smooth', block:'start' });
   }
+
+  /* vídeo inicial (sem autoplay) */
+  if (VIDEOS[0]) loadVideo(VIDEOS[0], false);
 </script>
 </body>
 </html>
