@@ -3,83 +3,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BrasilCard</title>
+<title>BrasilCard — Galeria de Vídeos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #0d1117;
-    color: #f0f0f0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 40px 16px;
+  :root{
+    --bg:#070b14;
+    --border:rgba(255,255,255,.08);
+    --accent:#3b82f6;
+    --accent2:#8b5cf6;
+    --text:#e8eefc;
+    --muted:#8b93a7;
   }
-  .logo {
-    max-width: 180px;
-    margin-bottom: 24px;
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Inter','Segoe UI',Arial,sans-serif;
+    background:
+      radial-gradient(1000px 600px at 10% -10%, rgba(59,130,246,.20), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(139,92,246,.18), transparent 55%),
+      radial-gradient(800px 600px at 50% 120%, rgba(16,185,129,.10), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:36px 16px 60px;
+    -webkit-font-smoothing:antialiased;
   }
-  h1 {
-    font-size: 1.8rem;
-    margin: 0 0 8px;
-    text-align: center;
+
+  /* ---------- HEADER ---------- */
+  .hero{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    margin-bottom:30px;
   }
-  p.subtitle {
-    color: #a0a0a0;
-    margin: 0 0 32px;
-    text-align: center;
+  .logo{
+    width:76px;height:76px;object-fit:cover;border-radius:20px;
+    border:1px solid var(--border);
+    box-shadow:0 12px 34px rgba(59,130,246,.25),0 0 0 1px rgba(255,255,255,.04) inset;
+    margin-bottom:16px;
+    background:#111;
   }
-  .video-wrapper {
-    width: 100%;
-    max-width: 900px;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  .hero h1{
+    margin:0;
+    font-size:clamp(1.6rem,3.4vw,2.1rem);
+    font-weight:800;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,#ffffff,#a9c7ff 55%,#c4b5fd);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
   }
-  video, iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
+  .hero p{
+    margin:6px 0 0;
+    color:var(--muted);
+    font-size:.95rem;
   }
-  footer {
-    margin-top: 32px;
-    color: #666;
-    font-size: 0.85rem;
+
+  /* ---------- PLAYER EM DESTAQUE ---------- */
+  .featured{width:100%;max-width:960px;margin-bottom:38px}
+  .video-wrapper{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#000;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:
+      0 24px 70px rgba(0,0,0,.6),
+      0 0 0 1px rgba(59,130,246,.12),
+      0 0 46px rgba(59,130,246,.14);
+  }
+  .video-wrapper video{
+    width:100%;height:100%;display:block;
+    object-fit:contain;background:#000;
+  }
+  .featured-meta{
+    display:flex;align-items:center;gap:12px;
+    margin-top:14px;padding:0 4px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.70rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:#bfdbfe;
+    background:rgba(59,130,246,.14);
+    border:1px solid rgba(59,130,246,.32);
+    padding:6px 11px;border-radius:999px;
+  }
+  .badge .pulse{
+    width:7px;height:7px;border-radius:50%;background:#3b82f6;
+    box-shadow:0 0 0 0 rgba(59,130,246,.6);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(59,130,246,.6)}
+    70%{box-shadow:0 0 0 8px rgba(59,130,246,0)}
+    100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}
+  }
+  .featured-meta h2{
+    margin:0;font-size:1.02rem;font-weight:600;color:#dbe4ff;
+  }
+
+  /* ---------- GALERIA ---------- */
+  .gallery{width:100%;max-width:1100px}
+  .gallery-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:0 4px 16px;
+  }
+  .gallery-head h3{
+    margin:0;font-size:1.1rem;font-weight:700;letter-spacing:-.01em;
+  }
+  .count{
+    font-size:.78rem;color:var(--muted);
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    padding:5px 11px;border-radius:999px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:16px;
+  }
+  .card{
+    position:relative;
+    aspect-ratio:16/9;
+    border-radius:14px;
+    overflow:hidden;
+    background:#000;
+    border:1px solid var(--border);
+    cursor:pointer;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+    animation:fadeUp .5s ease both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(59,130,246,.55);
+    box-shadow:0 16px 36px rgba(59,130,246,.25),0 0 0 1px rgba(59,130,246,.25);
+  }
+  .card video{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+  }
+  .card:hover video{transform:scale(1.06)}
+  .card .shade{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.82) 100%);
+    pointer-events:none;
+  }
+  .card .play{
+    position:absolute;top:50%;left:50%;
+    width:46px;height:46px;
+    transform:translate(-50%,-50%) scale(.9);
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff;
+    opacity:0;
+    transition:opacity .25s ease,transform .25s ease,background .25s ease;
+    pointer-events:none;
+  }
+  .card:hover .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .card .label{
+    position:absolute;left:10px;right:10px;bottom:8px;
+    display:flex;align-items:center;gap:6px;
+    font-size:.78rem;font-weight:600;
+    color:#e8eefc;
+    text-shadow:0 1px 6px rgba(0,0,0,.85);
+    pointer-events:none;
+  }
+  .card .label .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 8px var(--accent);
+  }
+  .card.active{
+    border-color:var(--accent);
+    box-shadow:0 0 0 2px rgba(59,130,246,.35),0 16px 36px rgba(59,130,246,.30);
+  }
+  .card.active .play{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+    background:rgba(59,130,246,.88);
+    border-color:rgba(255,255,255,.55);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:46px;
+    color:#5b6478;
+    font-size:.82rem;
+    display:flex;align-items:center;gap:8px;
+  }
+  footer .sep{width:4px;height:4px;border-radius:50%;background:#3b3f4a}
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .logo{width:66px;height:66px}
+    .featured-meta{flex-wrap:wrap}
   }
 </style>
 </head>
 <body>
 
-  <img class="logo" src="7.jpeg" alt="BrasilCard">
+  <header class="hero">
+    <img class="logo" src="7.jpeg" alt="BrasilCard">
+    <h1>BrasilCard</h1>
+    <p>Galeria de vídeos</p>
+  </header>
 
-  <h1>BrasilCard</h1>
-  <p class="subtitle">Confira o vídeo abaixo</p>
+  <section class="featured">
+    <div class="video-wrapper">
+      <video id="player" controls playsinline poster="7.jpeg">
+        <source src="https://eduardomppp.github.io/portfolio/video.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo em HTML5.
+      </video>
+    </div>
+    <div class="featured-meta">
+      <span class="badge"><span class="pulse"></span>Em destaque</span>
+      <h2 id="videoTitle">Vídeo 1</h2>
+    </div>
+  </section>
 
-  <div class="video-wrapper">
-    <!-- Opção 1: vídeo hospedado no mesmo repositório (arquivo .mp4 na raiz) -->
-    <video controls poster="7.jpeg">
-      <source src="video.mp4" type="video/mp4">
-      Seu navegador não suporta vídeo em HTML5.
-    </video>
+  <section class="gallery">
+    <div class="gallery-head">
+      <h3>Galeria de vídeos</h3>
+      <span class="count" id="countBadge">10 vídeos</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-    <!-- Opção 2: se preferir YouTube/Vimeo, apague a tag <video> acima
-         e descomente o iframe abaixo, trocando SEU_ID_AQUI -->
-    <!--
-    <iframe
-      src="https://www.youtube.com/embed/SEU_ID_AQUI"
-      title="Vídeo BrasilCard"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-    -->
-  </div>
+  <footer>
+    BrasilCard <span class="sep"></span> © <span id="year"></span>
+  </footer>
 
-  <footer>BrasilCard</footer>
+<script>
+  /* ---------- CONFIGURAÇÃO ---------- */
+  const VIDEOS = [
+    'https://eduardomppp.github.io/portfolio/video.mp4',
+    'https://eduardomppp.github.io/portfolio/video1.mp4',
+    'https://eduardomppp.github.io/portfolio/video2.mp4',
+    'https://eduardomppp.github.io/portfolio/video3.mp4',
+    'https://eduardomppp.github.io/portfolio/video4.mp4',
+    'https://eduardomppp.github.io/portfolio/video5.mp4'
+    // ↳ adicione mais links aqui, um por linha, com vírgula no final
+  ];
+  const TOTAL = 10; // quantidade de quadradinhos na grade (os vídeos se repetem em ciclo)
 
+  const grid     = document.getElementById('grid');
+  const player   = document.getElementById('player');
+  const titleEl  = document.getElementById('videoTitle');
+  const countEl  = document.getElementById('countBadge');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  countEl.textContent = `${TOTAL} vídeos`;
+
+  const playIcon = `
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <path d="M8 5v14l11-7z"/>
+    </svg>`;
+
+  /* ---------- GERA OS 10 CARDS ---------- */
+  for (let i = 0; i < TOTAL; i++){
+    const src   = VIDEOS[i % VIDEOS.length];
+    const title = `Vídeo ${i + 1}`;
+
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.src = src;
+    card.dataset.title = title;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Assistir ${title}`);
+    card.style.animationDelay = `${i * 0.05}s`;
+
+    card.innerHTML = `
+      <video muted playsinline preload="metadata" poster="7.jpeg"
+             src="${src}#t=0.5"></video>
+      <div class="shade"></div>
+      <div class="play">${playIcon}</div>
+      <div class="label"><span class="dot"></span>${title}</div>
+    `;
+
+    const thumb = card.querySelector('video');
+
+    // mini preview ao passar o mouse
+    card.addEventListener('mouseenter', () => {
+      thumb.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      thumb.pause();
+      try { thumb.currentTime = 0.5; } catch (e) {}
+    });
+
+    // clique / teclado
+    card.addEventListener('click', () => selectVideo(src, title, card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectVideo(src, title, card);
+      }
+    });
+
+    grid.appendChild(card);
+  }
+
+  // primeiro card já começa como ativo
+  if (grid.firstElementChild) grid.firstElementChild.classList.add('active');
+
+  /* ---------- TROCA O VÍDEO DO PLAYER PRINCIPAL ---------- */
+  function selectVideo(src, title, card){
+    player.src = src;
+    player.load();
+    player.play().catch(() => {});
+    titleEl.textContent = title;
+
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    if (card) card.classList.add('active');
+
+    document.querySelector('.featured')
+      .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
 </body>
 </html>
