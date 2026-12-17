@@ -3,312 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BrasilCard — Galeria de Vídeos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>BrasilCard — Vídeos</title>
 <style>
-  :root{
-    --bg:#f4f6fa;
-    --surface:#ffffff;
-    --border:#e2e7ef;
-    --text:#111827;
-    --muted:#6b7280;
-    --accent:#1d4ed8;
-    --accent-soft:#e8efff;
-    --danger:#b91c1c;
-    --danger-soft:#fee2e2;
-    --radius:12px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:'Inter','Segoe UI',Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
-  .container{max-width:1080px;margin:0 auto;padding:0 20px}
-
-  /* ---------- TOPO ---------- */
-  header.top{
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-  }
-  header.top .container{
-    padding-top:16px;padding-bottom:16px;
-  }
-  .brand h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
-  .brand p{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
-
-  main{padding:32px 0 20px}
-
-  /* ---------- PLAYER ---------- */
-  .featured{margin-bottom:40px}
-  .video-wrapper{
-    width:100%;
-    aspect-ratio:16/9;
-    background:#000;
-    border-radius:var(--radius);
-    overflow:hidden;
-    border:1px solid var(--border);
-    box-shadow:0 8px 28px rgba(17,24,39,.12);
-  }
-  .video-wrapper video{
-    width:100%;height:100%;display:block;
-    object-fit:contain;background:#000;
-  }
-  .featured-meta{
-    display:flex;align-items:center;gap:10px;
-    margin-top:14px;
-  }
-  .badge{
-    font-size:.75rem;font-weight:600;
-    color:var(--accent);background:var(--accent-soft);
-    padding:4px 10px;border-radius:999px;
-  }
-  .featured-meta h2{margin:0;font-size:1.05rem;font-weight:600}
-
-  .error{
-    display:none;
-    margin-top:12px;
-    padding:10px 14px;
-    border-radius:10px;
-    background:var(--danger-soft);
-    color:var(--danger);
-    font-size:.88rem;
-  }
-  .error.show{display:block}
-  .error a{color:inherit;font-weight:600}
-
-  /* ---------- GALERIA ---------- */
-  .gallery-head{
-    display:flex;align-items:center;justify-content:space-between;
-    margin-bottom:16px;
-  }
-  .gallery-head h3{margin:0;font-size:1.05rem;font-weight:700}
-  .count{font-size:.85rem;color:var(--muted)}
-
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:16px;
-  }
-  .item{
-    display:flex;flex-direction:column;gap:8px;
-    min-width:0;
-  }
-  .thumb{
-    position:relative;
-    width:100%;
-    aspect-ratio:16/9;
-    border-radius:10px;
-    overflow:hidden;
-    background:#0f172a;
-    border:2px solid transparent;
-    outline:none;
-    cursor:pointer;
-    transition:border-color .2s ease,box-shadow .2s ease;
-  }
-  .thumb video{
-    position:absolute;inset:0;
-    width:100%;height:100%;
-    object-fit:cover;
-    pointer-events:none;
-  }
-  .thumb .overlay{
-    position:absolute;inset:0;
-    display:grid;place-items:center;
-    background:rgba(15,23,42,.28);
-    transition:background .2s ease;
-  }
-  .thumb .play{
-    width:38px;height:38px;border-radius:50%;
-    display:grid;place-items:center;
-    background:rgba(255,255,255,.92);
-    color:#111827;
-    transition:transform .2s ease;
-  }
-  .thumb:hover .overlay{background:rgba(15,23,42,.1)}
-  .thumb:hover .play{transform:scale(1.08)}
-  .thumb:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.25)}
-  .item.active .thumb{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
-  .item.active .play{background:var(--accent);color:#fff}
-
-  .item .title{
-    font-size:.85rem;font-weight:500;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .item.active .title{color:var(--accent);font-weight:600}
-
-  /* vazio */
-  .item.empty .thumb{
-    cursor:default;
-    background:var(--surface);
-    border:1.5px dashed #c7cfdc;
-    display:grid;place-items:center;
-    color:#9aa4b5;
-  }
-  .item.empty .thumb svg{width:28px;height:28px}
-  .item.empty .title{color:var(--muted);font-weight:400}
-
-  /* ---------- RODAPÉ ---------- */
-  footer{
-    padding:28px 0 36px;
-    text-align:center;
-    font-size:.82rem;color:var(--muted);
-  }
-
-  /* ---------- RESPONSIVO ---------- */
-  @media (max-width:960px){ .grid{grid-template-columns:repeat(4,1fr)} }
-  @media (max-width:720px){ .grid{grid-template-columns:repeat(3,1fr);gap:12px} }
-  @media (max-width:480px){ .grid{grid-template-columns:repeat(2,1fr)} main{padding-top:20px} }
-  @media (prefers-reduced-motion:reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+  body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#f4f6fa;color:#111}
+  .box{max-width:900px;margin:0 auto}
+  video{width:100%;background:#000;border-radius:8px;display:block}
+  .lista{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  button{padding:8px 14px;border:1px solid #ccd;border-radius:6px;background:#fff;cursor:pointer}
+  button.ativo{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+  #aviso{margin-top:12px;font-size:14px}
 </style>
 </head>
 <body>
-
-  <header class="top">
-    <div class="container">
-      <div class="brand">
-        <h1>BrasilCard</h1>
-        <p>Galeria de vídeos</p>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="featured">
-      <div class="video-wrapper">
-        <video id="player" controls playsinline preload="metadata"></video>
-      </div>
-      <div class="featured-meta">
-        <span class="badge">Em reprodução</span>
-        <h2 id="videoTitle">Vídeo 1</h2>
-      </div>
-      <div class="error" id="errorBox" role="alert"></div>
-    </section>
-
-    <section class="gallery">
-      <div class="gallery-head">
-        <h3>Todos os vídeos</h3>
-        <span class="count" id="countBadge"></span>
-      </div>
-      <div class="grid" id="grid"></div>
-    </section>
-  </main>
-
-  <footer>BrasilCard © <span id="year"></span></footer>
+<div class="box">
+  <video id="player" controls playsinline src="https://eduardomppp.github.io/portfolio/video.mp4"></video>
+  <div class="lista" id="lista"></div>
+  <div id="aviso"></div>
+</div>
 
 <script>
-  /* ---------- CONFIGURAÇÃO ---------- */
-  const VIDEOS = [
-    'https://eduardomppp.github.io/portfolio/video.mp4',
-    'https://eduardomppp.github.io/portfolio/video1.mp4',
-    'https://eduardomppp.github.io/portfolio/video2.mp4',
-    'https://eduardomppp.github.io/portfolio/video3.mp4',
-    'https://eduardomppp.github.io/portfolio/video4.mp4',
-    'https://eduardomppp.github.io/portfolio/video5.mp4',
-    'https://eduardomppp.github.io/portfolio/video6.mp4',
-    'https://eduardomppp.github.io/portfolio/video7.mp4',
-    'https://eduardomppp.github.io/portfolio/video8.mp4',
-    'https://eduardomppp.github.io/portfolio/video9.mp4',
-    'https://eduardomppp.github.io/portfolio/video10.mp4'
-  ];
-  const TOTAL = VIDEOS.length;
+  const base = 'https://eduardomppp.github.io/portfolio/';
+  const nomes = ['video.mp4'];
+  for (let i = 1; i <= 10; i++) nomes.push('video' + i + '.mp4');
 
-  const grid     = document.getElementById('grid');
-  const player   = document.getElementById('player');
-  const titleEl  = document.getElementById('videoTitle');
-  const errorBox = document.getElementById('errorBox');
+  const player = document.getElementById('player');
+  const lista  = document.getElementById('lista');
+  const aviso  = document.getElementById('aviso');
 
-  document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('countBadge').textContent = `${VIDEOS.length} vídeos`;
-
-  const playIcon  = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
-  const emptyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 4l16 16"/></svg>`;
-
-  /* ---------- PLAYER ---------- */
-  function hideError(){
-    errorBox.classList.remove('show');
-    errorBox.textContent = '';
-  }
-
-  function showError(src){
-    errorBox.innerHTML =
-      `Não foi possível reproduzir este vídeo. ` +
-      `<a href="${src}" target="_blank" rel="noopener">Abrir o arquivo diretamente</a> ` +
-      `para ver se ele existe e está em formato MP4 (H.264 + AAC).`;
-    errorBox.classList.add('show');
-  }
-
-  function loadVideo(src, autoplay){
-    hideError();
-    player.pause();
-    player.removeAttribute('src');
-    player.src = src;
-    player.load();
-    if (autoplay){
-      const p = player.play();
-      if (p && p.catch) p.catch(() => { /* navegador bloqueou autoplay: usuário usa o controle */ });
-    }
-  }
-
-  player.addEventListener('error', () => {
-    if (player.currentSrc || player.src) showError(player.currentSrc || player.src);
+  nomes.forEach((nome, i) => {
+    const b = document.createElement('button');
+    b.textContent = 'Vídeo ' + (i + 1);
+    if (i === 0) b.className = 'ativo';
+    b.onclick = () => {
+      aviso.textContent = '';
+      player.src = base + nome;
+      player.play();
+      lista.querySelectorAll('button').forEach(x => x.className = '');
+      b.className = 'ativo';
+    };
+    lista.appendChild(b);
   });
 
-  /* ---------- CARDS ---------- */
-  for (let i = 0; i < TOTAL; i++){
-    const src   = VIDEOS[i];
-    const title = `Vídeo ${i + 1}`;
-    const item  = document.createElement('div');
-
-    if (!src){
-      item.className = 'item empty';
-      item.innerHTML = `
-        <div class="thumb" aria-label="${title} — em breve">${emptyIcon}</div>
-        <div class="title">Em breve</div>`;
-      grid.appendChild(item);
-      continue;
-    }
-
-    item.className = 'item';
-    item.innerHTML = `
-      <div class="thumb" role="button" tabindex="0" aria-label="Assistir ${title}">
-        <video muted playsinline preload="metadata" src="${src}#t=0.5"></video>
-        <div class="overlay"><span class="play">${playIcon}</span></div>
-      </div>
-      <div class="title">${title}</div>`;
-
-    const thumb = item.querySelector('.thumb');
-    thumb.addEventListener('click', () => selectVideo(src, title, item));
-    thumb.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        selectVideo(src, title, item);
-      }
-    });
-    grid.appendChild(item);
-  }
-
-  if (grid.firstElementChild) grid.firstElementChild.classList.add('active');
-
-  /* ---------- TROCA O VÍDEO PRINCIPAL ---------- */
-  function selectVideo(src, title, item){
-    loadVideo(src, true);
-    titleEl.textContent = title;
-
-    document.querySelectorAll('.item').forEach(c => c.classList.remove('active'));
-    item.classList.add('active');
-
-    document.querySelector('.featured').scrollIntoView({ behavior:'smooth', block:'start' });
-  }
-
-  /* vídeo inicial (sem autoplay) */
-  if (VIDEOS[0]) loadVideo(VIDEOS[0], false);
+  player.onerror = () => {
+    aviso.innerHTML = 'Erro ao carregar. <a href="' + player.src + '" target="_blank">Abrir o arquivo direto</a>';
+  };
 </script>
 </body>
 </html>
